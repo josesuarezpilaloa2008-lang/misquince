@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esta es mi invitación - Samantha Victoria</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+            background: #1a1a1a;
+        }
+
+        #puertas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #2d5448 0%, #1a3329 100%);
+            overflow: hidden;
+        }
+
+        #puertas-container.hidden {
+            display: none;
+        }
+
+        .particula {
+            position: absolute;
+            color: #d4af37;
+            font-size: 1.5em;
+            animation: flotar 6s infinite ease-in-out;
+            opacity: 0.6;
+        }
+
+        @keyframes flotar {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+        }
+
+        .particula:nth-child(1) { top: 10%; left: 15%; animation-delay: 0s; }
+        .particula:nth-child(2) { top: 20%; right: 20%; animation-delay: 1s; }
+        .particula:nth-child(3) { bottom: 15%; left: 25%; animation-delay: 2s; }
+        .particula:nth-child(4) { top: 60%; right: 10%; animation-delay: 3s; }
+        .particula:nth-child(5) { bottom: 30%; right: 30%; animation-delay: 1.5s; }
+        .particula:nth-child(6) { top: 40%; left: 10%; animation-delay: 2.5s; }
+
+        .puertas-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+        }
+
+        .puerta {
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(180deg, #50C878 0%, #3AAF5F 50%, #2D8B4A 100%);
+            position: relative;
+            transition: transform 2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 8px solid #2D8B4A;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.5);
+        }
+
+        .puerta::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 70%;
+            background: linear-gradient(180deg, rgba(80,200,120,0.3) 0%, rgba(45,139,74,0.5) 100%);
+            border: 3px solid #50C878;
+            border-radius: 10px;
+        }
+
+        .puerta-izq {
+            transform-origin: left;
+            border-right: 4px solid #1a3329;
+        }
+
+        .puerta-der {
+            transform-origin: right;
+            border-left: 4px solid #1a3329;
+        }
+
+        .puerta-izq.open {
+            transform: perspective(1200px) rotateY(-110deg);
+        }
+
+        .puerta-der.open {
+            transform: perspective(1200px) rotateY(110deg);
+        }
+
+        .decoracion-puerta {
+            position: absolute;
+            color: #d4af37;
+            font-size: 3em;
+            opacity: 0.3;
+        }
+
+        .deco-1 { top: 15%; left: 20%; }
+        .deco-2 { top: 40%; right: 15%; }
+        .deco-3 { bottom: 20%; left: 25%; }
+        .deco-4 { top: 25%; left: 15%; }
+        .deco-5 { bottom: 30%; right: 20%; }
+
+        .btn-entrar {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            text-align: center;
+        }
+
+        .btn-entrar h1 {
+            color: #fff;
+            font-size: 3em;
+            text-shadow: 0 0 20px rgba(212,175,55,0.8);
+            margin-bottom: 20px;
+            font-family: 'Brush Script MT', cursive;
+        }
+
+        .btn-entrar button {
+            background: linear-gradient(135deg, #50C878 0%, #3AAF5F 100%);
+            color: white;
+            border: 3px solid #d4af37;
+            padding: 20px 50px;
+            font-size: 1.5em;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Georgia', serif;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: all 0.3s;
+        }
+
+        .btn-entrar button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(212,175,55,0.5);
+        }
+
+        #contenido-principal {
+            display: none;
+            opacity: 0;
+            animation: fadeIn 1.5s forwards;
+            animation-delay: 2s;
+        }
+
+        #contenido-principal.visible {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .mariposa {
+            position: fixed;
+            font-size: 2em;
+            animation: volarMariposa 15s infinite ease-in-out;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        @keyframes volarMariposa {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(100px, -100px) rotate(90deg); }
+            50% { transform: translate(200px, 50px) rotate(180deg); }
+            75% { transform: translate(100px, 150px) rotate(270deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+
+        .mariposa:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .mariposa:nth-child(2) { top: 30%; right: 20%; animation-delay: 3s; }
+        .mariposa:nth-child(3) { bottom: 20%; left: 15%; animation-delay: 6s; }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #50C878 0%, #3AAF5F 50%, #2D8B4A 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '🌿 🦋 🌸 ✨ 🍃 🌺 🦋 🌿 ✨ 🌸';
+            position: absolute;
+            top: 5%;
+            left: 0;
+            right: 0;
+            font-size: 2em;
+            opacity: 0.3;
+            animation: moverDerecha 30s linear infinite;
+        }
+
+        .hero::after {
+            content: '🌺 ✨ 🍃 🌸 🦋 🌿 ✨ 🌺 🌸 🍃';
+            position: absolute;
+            bottom: 5%;
+            left: 0;
+            right: 0;
+            font-size: 2em;
+            opacity: 0.3;
+            animation: moverIzquierda 30s linear infinite;
+        }
+
+        @keyframes moverDerecha {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        @keyframes moverIzquierda {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .flor-decorativa {
+            position: absolute;
+            font-size: 3em;
+            opacity: 0.4;
+            animation: float 4s infinite ease-in-out;
+        }
+
+        .flor-1 { top: 15%; left: 10%; animation-delay: 0s; }
+        .flor-2 { top: 20%; right: 10%; animation-delay: 1s; }
+        .flor-3 { bottom: 15%; left: 15%; animation-delay: 2s; }
+        .flor-4 { bottom: 20%; right: 12%; animation-delay: 1.5s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .hero h1 {
+            font-size: 4em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(0,0,0,0.5);
+            font-family: 'Brush Script MT', cursive;
+            z-index: 10;
+        }
+
+        .hero .xv {
+            font-size: 6em;
+            color: #d4af37;
+            text-shadow: 0 0 20px rgba(212,175,55,0.8);
+            margin: 20px 0;
+            z-index: 10;
+        }
+
+        .hero p {
+            font-size: 1.5em;
+            max-width: 600px;
+            line-height: 1.6;
+            margin: 20px;
+            z-index: 10;
+        }
+
+        section {
+            padding: 80px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .seccion-clara {
+            background: linear-gradient(135deg, #f5f5f0 0%, #e8e8e0 100%);
+        }
+
+        .seccion-oscura {
+            background: linear-gradient(135deg, #50C878 0%, #3AAF5F 100%);
+            color: white;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 3em;
+            margin-bottom: 40px;
+            color: #2D8B4A;
+        }
+
+        h2::before {
+            content: '✨';
+            margin-right: 15px;
+        }
+
+        h2::after {
+            content: '✨';
+            margin-left: 15px;
+        }
+
+        .seccion-oscura h2 {
+            color: #d4af37;
+        }
+
+        .info-evento {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            border: 2px solid #50C878;
+        }
+
+        .info-card h3 {
+            color: #2D8B4A;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .info-card p {
+            color: #666;
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+
+        .padres {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .padres h3 {
+            font-size: 2em;
+            color: #d4af37;
+            margin-bottom: 20px;
+        }
+
+        .padres p {
+            font-size: 1.5em;
+            margin: 10px 0;
+        }
+
+        .itinerario-lista {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .itinerario-item {
+            background: rgba(255,255,255,0.2);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(212,175,55,0.5);
+            transition: transform 0.3s;
+        }
+
+        .itinerario-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .itinerario-item .hora {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+
+        .itinerario-item .actividad {
+            font-size: 1.3em;
+            color: white;
+        }
+
+        .itinerario-item .icono {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+
+        .countdown-item {
+            background: rgba(255,255,255,0.2);
+            padding: 30px;
+            border-radius: 15px;
+            min-width: 120px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(212,175,55,0.5);
+        }
+
+        .countdown-item .numero {
+            font-size: 3em;
+            font-weight: bold;
+            color: #2D8B4A;
+        }
+
+        .countdown-item .texto {
+            font-size: 1.2em;
+            margin-top: 10px;
+            color: #2D8B4A;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #50C878 0%, #3AAF5F 100%);
+            color: white;
+            padding: 15px 40px;
+            margin: 10px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2em;
+            transition: all 0.3s;
+            border: 2px solid #d4af37;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #f5f5f0 0%, #e8e8e0 100%);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            border: 3px solid #50C878;
+        }
+
+        .modal-content h2 {
+            color: #2D8B4A;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2D8B4A;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #50C878;
+            border-radius: 10px;
+            font-size: 1em;
+            font-family: 'Georgia', serif;
+        }
+
+        .btn-cerrar {
+            background: #999;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5em; }
+            .hero .xv { font-size: 4em; }
+            .btn-entrar h1 { font-size: 2em; }
+            .btn-entrar button { font-size: 1.2em; padding: 15px 30px; }
+            h2 { font-size: 2em; }
+            .countdown-item { min-width: 80px; padding: 20px; }
+            .countdown-item .numero { font-size: 2em; }
+        }
+    </style>
+</head>
+<body>
+    <div id="puertas-container">
+        <div class="particula">🦋</div>
+        <div class="particula">🌸</div>
+        <div class="particula">✨</div>
+        <div class="particula">🌺</div>
+        <div class="particula">🦋</div>
+        <div class="particula">🌿</div>
+        
+        <div class="puertas-wrapper">
+            <div class="puerta puerta-izq">
+                <span class="decoracion-puerta deco-1">🌿</span>
+                <span class="decoracion-puerta deco-2">🦋</span>
+                <span class="decoracion-puerta deco-3">✨</span>
+            </div>
+            <div class="puerta puerta-der">
+                <span class="decoracion-puerta deco-4">🌸</span>
+                <span class="decoracion-puerta deco-5">🌿</span>
+            </div>
+            <div class="btn-entrar">
+                <h1>Samantha Victoria</h1>
+                <button id="btnAbrir">✨ Abrir Invitación ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="contenido-principal">
+        <div class="mariposa">🦋</div>
+        <div class="mariposa">🦋</div>
+        <div class="mariposa">🦋</div>
+
+        <section class="hero">
+            <div class="flor-decorativa flor-1">🌸</div>
+            <div class="flor-decorativa flor-2">🌺</div>
+            <div class="flor-decorativa flor-3">🌿</div>
+            <div class="flor-decorativa flor-4">🌸</div>
+            
+            <div id="invitado-info" style="background: rgba(255,255,255,0.2); padding: 20px 40px; border-radius: 15px; margin-bottom: 30px; backdrop-filter: blur(10px); border: 2px solid rgba(212,175,55,0.5);">
+                <p style="font-size: 1.3em; margin-bottom: 5px;">Estimada</p>
+                <p id="nombre-invitado" style="font-size: 2em; font-weight: bold; color: #d4af37; margin-bottom: 10px;">Dr. Byron Bazurto y Sra</p>
+                <p style="font-size: 1.2em;">Pases: <span id="num-pases" style="font-weight: bold; color: #d4af37;">2</span> persona(s)</p>
+            </div>
+            
+            <h1>Samantha Victoria</h1>
+            <div class="xv">XV</div>
+            <p>"Un sueño hecho realidad, una noche mágica que quiero compartir contigo"</p>
+        </section>
+
+        <section class="seccion-clara">
+            <h2>¡Estás Invitado!</h2>
+            <p style="text-align: center; font-size: 1.3em; color: #666; max-width: 700px; margin: 0 auto; line-height: 1.8;">
+                Ha llegado el momento de cumplir un gran sueño. Después de tantos anhelos, por fin celebro mis XV años, 
+                una etapa mágica que marca el inicio de nuevas aventuras. Quiero compartir contigo esta noche tan especial, 
+                llena de alegría, música, baile y sobre todo mucho amor. ¡Acompáñame a vivir un momento inolvidable!
+            </p>
+        </section>
+
+        <section class="seccion-oscura">
+            <div class="padres">
+                <h3>Con la bendición de mis padres</h3>
+                <p>José Suárez San Lucas</p>
+                <p>&</p>
+                <p>Paola Pilaloa Alvarado</p>
+            </div>
+        </section>
+
+        <section class="seccion-clara">
+            <h2>Detalles del Evento</h2>
+            <div class="info-evento">
+                <div class="info-card">
+                    <h3>📅 Fecha</h3>
+                    <p>Viernes<br>7 de Marzo<br>2026</p>
+                </div>
+                <div class="info-card">
+                    <h3>🕖 Hora</h3>
+                    <p>7:00 PM</p>
+                </div>
+                <div class="info-card">
+                    <h3>📍 Lugar</h3>
+                    <p>Colegio de Ingenieros Civiles<br>Av. Francisco de Orellana<br>Guayaquil</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="https://www.google.com/maps/search/?api=1&query=Colegio+Ingenieros+Civiles+Francisco+de+Orellana+Guayaquil" target="_blank" class="btn">📍 Ver Ubicación</a>
+                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=XV+A%C3%B1os+Samantha+Victoria&dates=20260307T190000/20260308T020000&details=Celebraci%C3%B3n+de+XV+A%C3%B1os&location=Colegio+Ingenieros+Civiles,+Guayaquil" target="_blank" class="btn">📅 Agendar</a>
+            </div>
+        </section>
+
+        <section class="seccion-oscura">
+            <h2>Itinerario de la Noche</h2>
+            <div class="itinerario-lista">
+                <div class="itinerario-item">
+                    <div class="icono">🎭</div>
+                    <div class="hora">7:30 PM</div>
+                    <div class="actividad">Recepción</div>
+                </div>
+                <div class="itinerario-item">
+                    <div class="icono">🥂</div>
+                    <div class="hora">9:00 PM</div>
+                    <div class="actividad">Presentación y Brindis</div>
+                </div>
+                <div class="itinerario-item">
+                    <div class="icono">💃</div>
+                    <div class="hora">10:00 PM</div>
+                    <div class="actividad">Baile</div>
+                </div>
+                <div class="itinerario-item">
+                    <div class="icono">🍽️</div>
+                    <div class="hora">12:00 AM</div>
+                    <div class="actividad">Cena</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion-clara">
+            <h2>Faltan...</h2>
+            <div class="countdown">
+                <div class="countdown-item">
+                    <div class="numero" id="dias">0</div>
+                    <div class="texto">Días</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="numero" id="horas">0</div>
+                    <div class="texto">Horas</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="numero" id="minutos">0</div>
+                    <div class="texto">Minutos</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="numero" id="segundos">0</div>
+                    <div class="texto">Segundos</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion-oscura">
+            <h2>Tu Presencia</h2>
+            <p style="text-align: center; font-size: 1.5em; margin-bottom: 30px;">
+                Tu presencia es muy importante para mí.<br>
+                ¡Espero verte en esta noche tan especial!
+            </p>
+        </section>
+
+        <section class="seccion-clara">
+            <h2>Mesa de Regalos</h2>
+            <p style="text-align: center; font-size: 1.5em; margin-top: 20px; color: #2D8B4A;">
+                "Tu presencia es mi mejor regalo"<br><br>
+                💝 Agradezco tu detalle en sobre cerrado 💝
+            </p>
+        </section>
+
+        <section class="seccion-oscura" style="text-align: center; padding: 40px 20px;">
+            <p style="font-size: 1.5em; font-style: italic;">
+                ¡Gracias por ser parte de este momento tan especial en mi vida!
+            </p>
+            <p style="margin-top: 20px; opacity: 0.8;">
+                Samantha Victoria Suárez Pilaloa
+            </p>
+        </section>
+    </div>
+
+    <script>
+        document.getElementById('btnAbrir').addEventListener('click', function() {
+            document.querySelector('.puerta-izq').classList.add('open');
+            document.querySelector('.puerta-der').classList.add('open');
+            setTimeout(function() {
+                document.getElementById('puertas-container').classList.add('hidden');
+                document.getElementById('contenido-principal').classList.add('visible');
+            }, 2000);
+        });
+
+        function actualizarContador() {
+            var fechaEvento = new Date('2026-03-07T19:00:00').getTime();
+            var ahora = new Date().getTime();
+            var diferencia = fechaEvento - ahora;
+            var dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+            var horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            var minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+            var segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+            document.getElementById('dias').textContent = dias;
+            document.getElementById('horas').textContent = horas;
+            document.getElementById('minutos').textContent = minutos;
+            document.getElementById('segundos').textContent = segundos;
+        }
+        setInterval(actualizarContador, 1000);
+        actualizarContador();
+    </script>
+</body>
+</html>
